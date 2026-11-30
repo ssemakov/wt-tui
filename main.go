@@ -959,6 +959,17 @@ func (m model) key(k tea.KeyMsg) (tea.Model, tea.Cmd) {
 		if err := exec.Command("open", w.pr.URL).Start(); err != nil {
 			m.msg = "error: " + err.Error()
 		}
+	case "t":
+		name := w.branch
+		if name == "" {
+			name = filepath.Base(w.path)
+		}
+		// outside tmux this targets the most recent session; fails if no server is running
+		out, err := exec.Command("tmux", "new-window", "-c", w.path, "-n", name).CombinedOutput()
+		m.msg = "opened " + name + " in a new tmux window"
+		if err != nil {
+			m.msg = "error: " + firstLine(string(out), err.Error())
+		}
 	case "y":
 		name := w.branch
 		if name == "" {
@@ -1303,7 +1314,7 @@ func (m model) View() string {
 		}
 		foot = []string{m.in.View(), hint}
 	default:
-		foot = []string{m.msg, dim.Render("↑↓/jk move · / search · n/N next/prev · enter diff · c copy · m move · u undo · y yank · x remove · o open PR · r refresh · q quit")}
+		foot = []string{m.msg, dim.Render("↑↓/jk move · / search · n/N next/prev · enter diff · c copy · m move · u undo · y yank · x remove · o open PR · t tmux · r refresh · q quit")}
 	}
 
 	header := bold.Render("  " + renderCells([]cell{

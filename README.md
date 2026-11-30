@@ -31,6 +31,7 @@ Status, size and PR load in the background, so slow `du`/`gh` calls never block 
 | `u` | undo the last copy/move |
 | `x` | remove the worktree (asks `y/N`; dirty trees use `--force`); the row shows a spinner until git finishes |
 | `o` | open the PR in the browser |
+| `t` | open the worktree in a new tmux window named after the branch (directory name when detached) |
 | `y` | copy the branch name (directory name when detached) to the clipboard |
 | `r` | reload everything |
 | `q` | quit |
@@ -59,5 +60,5 @@ created for them; copies edited since are left in place.
 
 Copy `wt-tui` somewhere on `$PATH` and run it inside any worktree or the main checkout.
 
-Requires Go 1.23+, `git`. Optional: `gh` (authenticated) for PRs, `tmux` for pane status. `o` and `y` use macOS `open` and `pbcopy`.
+Requires Go 1.23+, `git`. Optional: `gh` (authenticated) for PRs, `tmux` for pane status and `t`. `o` and `y` use macOS `open` and `pbcopy`.
 # wt-tui
